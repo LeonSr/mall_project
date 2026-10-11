@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mall
+{% endblock %}
+
+
+
+{% block content %}
+
+<h1>Mall rental</h1>
+<p>Welcome to our mall</p>
+
+
+<table>
+    <tr>
+        <th>Floor name</th>
+        <th>units</th>
+    </tr>
+    {% for floor in floors %}
+    <tr>
+        <td>
+            <h2>{{ floor.name }}</h2>
+        </td>
+        <td>
+            <h1>
+                {% for unit in units %}
+                    {% if unit.floor_id == floor.id %}
+                        {{ unit.unit_number }} 
+                    {% endif %}
+                {% endfor %}
+            </h1>
+        </td>
+        
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

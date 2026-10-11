@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mall
+{% endblock %}
+
+{% block content %}
+
+<h1>Mall rental</h1>
+<p>Welcome to our mall</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>floor</th>
+            <th>number of unit</th>   
+        </tr>
+    </thead>
+    <tbody>
+        {% for floor in floors %}
+            {% for unit in floor.rental_unit %}
+                <tr>
+                    <td>{{ floor.name }}</td>
+                    <td>{{ unit.unit_number }}</td>
+                </tr>
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+{% endblock %}

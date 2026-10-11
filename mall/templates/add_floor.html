@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Floor
+{% endblock %}
+
+{% block content %}
+
+<h1>Add floor</h1>
+<p>Enter the inputs to add the floor</p>
+
+<form action="{{ url_for('add_floor') }}" method="post">
+    <label for="floor_name">floor name: </label>
+    <br>
+    <input type="text" id="floor_name" name="floor_name" placeholder="floor">
+    <br>
+    <input type="submit" value="Add">
+</form>
+
+
+
+{% endblock %}

@@ -1,0 +1,144 @@
+
+<nav class="navbar md:navbar-expand bg-1 fg-2">
+    <div class="container-fluid">
+
+        <!-- Brand -->
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            Valiasr Mall
+        </a>
+
+        <!-- Mobile menu button -->
+        <button class="btn-icon navbar-toggler"
+                type="button"
+                data-bs-toggle="drawer"
+                data-bs-target="#navbarTogglerDemo01"
+                aria-controls="navbarTogglerDemo01"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Drawer -->
+        <dialog class="drawer drawer-end"
+                tabindex="-1"
+                id="navbarTogglerDemo01">
+
+            <div class="drawer-header">
+                <h5 class="drawer-title">Valiasr Mall</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="drawer"
+                        aria-label="Close">
+                </button>
+            </div>
+
+            <div class="drawer-body d-flex justify-content-between align-items-start">
+
+                <!-- RIGHT SIDE: Navigation -->
+                <ul class="navbar-nav me-auto mb-2 md:mb-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    {% if current_user %}
+
+                        {% if current_user.role == 'owner' %}
+
+                            
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('users')}}">
+                                    Manage Admins
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('add_user')}}">
+                                    Add Admins
+                                </a>
+                            </li>
+
+                        {% endif %}
+
+                        {% if current_user.role in ['owner', 'admin'] %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('floor') }}">
+                                    Manage Floors
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('add_floor') }}">
+                                    Add Floor
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ url_for('add_unit') }}">
+                                    Add Unit
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">
+                                    Contracts
+                                </a>
+                            </li>
+                            
+
+                            
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </ul>
+
+                <!-- LEFT SIDE: Account or Login -->
+                <div class="ms-auto mt-2">
+
+                    {% if current_user %}
+
+                        <div class="nav-item">
+                            <button class="nav-link"
+                                    type="button"
+                                    data-bs-toggle="menu"
+                                    aria-expanded="false">
+                                {{ current_user.username }}
+                                <i class="account_logo fa-regular fa-circle-user fa-xl"></i>
+                            </button>
+
+                            <div class="menu account-box">
+
+                                <span class="menu-item">
+                                    Role: {{ current_user.role }}
+                                </span>
+
+                                <hr class="menu-divider">
+
+                                <a class="menu-item"
+                                   href="{{ url_for('logout') }}">
+                                    <i class="fa-solid fa-right-from-bracket"></i>
+                                    Logout
+                                </a>
+
+                            </div>
+                        </div>
+
+                    {% else %}
+
+                        <a class="nav-link" href="{{ url_for('login') }}">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </dialog>
+    </div>
+</nav>

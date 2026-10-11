@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Unit
+{% endblock %}
+
+{% block content %}
+
+<h1>Add Unit</h1>
+<p>Enter the inputs to add the unit</p>
+
+<form action="{{ url_for('add_unit') }}" method="post">
+    <label for="unit_number">unit_number: </label>
+    <br>
+    <input type="text" id="unit_number" name="unit_number" placeholder="...">
+    <br>
+    <label for="unit_number">floor: </label>
+    <br>
+    <select name="floor_id" id="floor_id">
+        {% for floor in floors %}
+            <option value="{{ floor.id }}">{{ floor.name }}</option>
+        {% endfor %}
+        
+    </select>
+    <br>
+    <input type="submit" value="Add">
+</form>
+
+
+
+{% endblock %}

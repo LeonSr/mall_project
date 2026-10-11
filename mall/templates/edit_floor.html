@@ -1,0 +1,21 @@
+
+{% block title %}
+edit floor
+{% endblock %}
+
+{% block content %}
+
+<h1>edit floor</h1>
+<p>Enter the inputs to Edit the floor</p>
+
+<form action="{{ url_for('edit_floor',floor_id = floor.id) }}" method="post">
+    <label for="floor_name">floor name: </label>
+    <br>
+    <input type="text" id="floor_name" name="floor_name" value="{{ floor.name }}">
+    <br>
+    <input type="submit" value="Edit">
+</form>
+
+
+
+{% endblock %}
