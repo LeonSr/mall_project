@@ -118,11 +118,13 @@
 
                                 <hr class="menu-divider">
 
-                                <a class="menu-item"
-                                   href="{{ url_for('logout') }}">
-                                    <i class="fa-solid fa-right-from-bracket"></i>
-                                    Logout
-                                </a>
+                                
+                                <form action="{{ url_for('logout') }}" method="POST">
+                                    <button type="submit" class="btn" style="width: 100%;">
+                                         <i class="fa-solid fa-right-from-bracket"></i> logout
+                                    </button>
+
+                                </form>
 
                             </div>
                         </div>

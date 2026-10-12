@@ -190,8 +190,8 @@ def add_user():
     elif request.method == "POST":
         username = request.form['username']
         email = request.form['email']
-        password = request.form['role']
-        role = request.form['password']
+        password = request.form['password']
+        role = request.form['role']
         hashed_password = bcrypt.generate_password_hash(password).decode("utf-8")
         existing_user = User.query.filter_by(username=username).first()
         if existing_user:
@@ -261,7 +261,7 @@ def login():
         
 
 
-@app.route('/logout')
+@app.route('/logout', methods=['POST'])
 def logout():
     session.pop('user_id', None)
     flash('You have been logged out.', 'success')
