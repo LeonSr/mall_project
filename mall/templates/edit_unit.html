@@ -1,28 +1,30 @@
 {% extends "base.html" %}
 
 {% block title %}
-Add Unit
+Edit Unit
 {% endblock %}
 
 {% block content %}
-
-<h1>Add Unit</h1>
-<p>Enter the inputs to add the unit</p>
-
+<br><br>
+    
+<h1>Edit Unit</h1>
+<p>Enter the inputs to Edit the unit</p>
+<br><br>
+    
 <form action="{{ url_for('edit_unit',unit_id=unit.id) }}" method="post">
     <label for="unit_number">unit number: </label>
-    <br>
     <input type="text" id="unit_number" name="unit_number" value="{{ unit.unit_number }}">
-    <br>
+    <br><br>
+    
     <label for="unit_number">floor: </label>
-    <br>
     <select name="floor_id" id="floor_id">
         {% for floor in floors %}
             <option value="{{ floor.id }}" {% if floor.id == unit.floor_id %} selected {% endif %}>{{ floor.name }}</option>
         {% endfor %}
         
     </select>
-    <br>
+    <br><br>
+    
     <input type="submit" value="Edit">
 </form>
 

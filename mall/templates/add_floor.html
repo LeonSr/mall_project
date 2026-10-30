@@ -5,15 +5,15 @@ Add Floor
 {% endblock %}
 
 {% block content %}
-
+<br><br>
 <h1>Add floor</h1>
 <p>Enter the inputs to add the floor</p>
-
+<br><br>
 <form action="{{ url_for('add_floor') }}" method="post">
     <label for="floor_name">floor name: </label>
-    <br>
+    
     <input type="text" id="floor_name" name="floor_name" placeholder="floor">
-    <br>
+    <br><br>
     <input type="submit" value="Add">
 </form>
 

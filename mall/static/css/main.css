@@ -45,3 +45,17 @@ tr:nth-child(even) {
 .account-box{
   margin-top: 15px !important;
 }
+
+.icon-login{
+  margin-top: 5px;
+  margin-left: 5px;
+}
+
+.table_contract th {
+  width: 1%;
+  white-space: nowrap;
+}
+.table_contract td {
+  width: 1%;
+  white-space: nowrap;
+}

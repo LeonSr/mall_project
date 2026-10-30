@@ -11,6 +11,7 @@ class RentalUnit(db.Model):
     unit_number = db.Column(db.String(50) , nullable=False)
     floor_id = db.Column(db.Integer , db.ForeignKey("floor.id") , nullable=False)
 
+   
 
 
 class User(db.Model):
@@ -21,3 +22,17 @@ class User(db.Model):
     role = db.Column(db.String(30) , nullable=False)
 
 
+class Contract(db.Model):
+    id = db.Column(db.Integer,primary_key=True)
+
+    renter_name = db.Column(db.String(100),nullable=False)
+    renter_phone = db.Column(db.String(100),nullable=False)
+
+    unit_id = db.Column(db.Integer,db.ForeignKey("rental_unit.id"),nullable=False)
+
+    start_date = db.Column(db.Date,nullable=False)
+    end_date = db.Column(db.Date,nullable=True)
+    monthly_rent = db.Column(db.Float,nullable=False)
+    due_day = db.Column(db.Integer,nullable=False)
+    
+    unit = db.relationship("RentalUnit",backref='contracts')

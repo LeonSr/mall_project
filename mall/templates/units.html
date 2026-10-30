@@ -5,16 +5,24 @@ floor
 {% endblock %}
 
 {% block content %}
-
+<br><br>
+    
 <h1>Mall rental</h1>
 <p>Welcome to our mall</p>
 
+<br><br>
+    
 <h1>{{ floor.name }} : </h1>
 
+<br><br>
+    
 <table>
     <tr>
         <th>
             name of the unit
+        </th>
+        <th>
+            status
         </th>
         <th>
             operation
@@ -24,6 +32,21 @@ floor
     <tr>
         <td>
             {{ unit.unit_number }}
+        </td>
+        <td>
+            {% set active_contract = namespace(found=false) %}
+
+            {% for contract in unit.contracts %}
+                {% if contract.start_date <= today and (contract.end_date is none or contract.end_date >= today) %}
+                    {% set active_contract.found = true %}
+                {% endif %}
+            {% endfor %}
+
+            {% if active_contract.found %}
+                <span class="text-danger">Occupied</span>
+            {% else %}
+                <span class="text-success">Vacant</span>
+            {% endif %}
         </td>
         <td>
             <a href="{{ url_for('edit_unit', unit_id=unit.id) }}" class="btn btn-warning">

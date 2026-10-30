@@ -5,24 +5,24 @@ Add Unit
 {% endblock %}
 
 {% block content %}
-
+<br><br>
 <h1>Add Unit</h1>
 <p>Enter the inputs to add the unit</p>
-
+<br><br>
 <form action="{{ url_for('add_unit') }}" method="post">
     <label for="unit_number">unit_number: </label>
-    <br>
+    
     <input type="text" id="unit_number" name="unit_number" placeholder="...">
-    <br>
+    <br><br>
     <label for="unit_number">floor: </label>
-    <br>
+    
     <select name="floor_id" id="floor_id">
         {% for floor in floors %}
             <option value="{{ floor.id }}">{{ floor.name }}</option>
         {% endfor %}
         
     </select>
-    <br>
+    <br><br>
     <input type="submit" value="Add">
 </form>
 

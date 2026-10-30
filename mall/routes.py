@@ -1,10 +1,10 @@
 from mall import app,db,bcrypt
 from flask import render_template,request,redirect,url_for,flash,session,jsonify
-from mall.models import Floor,RentalUnit,User
+from mall.models import Floor,RentalUnit,User,Contract
+from datetime import datetime,date
+from sqlalchemy import or_
 
 from functools import wraps
-
-
 
 def get_current_user():
     user_id = session.get("user_id")
@@ -79,7 +79,7 @@ def floor_page(floor_id):
     floor = Floor.query.filter_by(id=floor_id).first_or_404()
     units = RentalUnit.query.filter_by(floor_id=floor_id).all()
 
-    return render_template('units.html',floor = floor, units=units)
+    return render_template('units.html',floor = floor, units=units,today=date.today())
 
 
 @app.route("/add-floor",methods=["GET","POST"])
@@ -234,7 +234,140 @@ def delete_user(user_id):
     flash("the User has been deleted",'success')
     return redirect(url_for('users'))
 
+@app.route('/contracts')
+@admin_or_owner_required()
+def contracts():
+    contracts = Contract.query.order_by(Contract.id.asc()).all()
+    
+    return render_template('contracts.html',contracts=contracts)
 
+@app.route('/add-contract',methods=["GET","POST"])
+@admin_or_owner_required()
+def add_contract():
+    floors = Floor.query.order_by(Floor.name.asc()).all()
+    units = RentalUnit.query.order_by(RentalUnit.unit_number.asc()).all()
+    
+    if request.method == "GET":
+        return render_template("add_contract.html",floors=floors,units=units)
+    elif request.method == "POST":
+        renter_name = request.form["renter_name"].strip()
+        renter_phone = request.form["renter_phone"].strip()
+        try:
+            floor_id = int(request.form["floor_id"])
+            unit_id = int(request.form["unit_id"])
+            monthly_rent = float(request.form["monthly_rent"])
+            due_day = int(request.form["due_day"])
+            start_date = datetime.strptime(request.form['start_date'],"%Y-%m-%d").date()
+            end_date_text = request.form.get("end_date", "")
+            end_date = (datetime.strptime(end_date_text, "%Y-%m-%d").date() if end_date_text else None)
+        except(ValueError,TypeError,KeyError):
+            flash("Please enter valid contract information.", "error")
+            return redirect(url_for("add_contract"))
+
+    
+    if not renter_name or not renter_phone:
+        flash("Renter name and phone are required.", "error")
+        return redirect(url_for("add_contract"))
+
+    if monthly_rent <= 0 or not 1 <= due_day <= 31:
+        flash("Please enter a valid rent and due day.", "error")
+        return redirect(url_for("add_contract"))
+
+    if end_date and end_date < start_date:
+        flash("End date cannot be before start date.", "error")
+        return redirect(url_for("add_contract"))
+
+    floor = db.session.get(Floor, floor_id)
+    unit = db.session.get(RentalUnit, unit_id)
+
+    if floor is None or unit is None or unit.floor_id != floor.id:
+        flash("The selected unit does not belong to that floor.", "error")
+        return redirect(url_for("add_contract"))
+    
+    existing_contract = Contract.query.filter(
+        Contract.unit_id == unit.id,
+        Contract.start_date <= (end_date or date.max),
+        or_(
+            Contract.end_date.is_(None),
+            Contract.end_date >= start_date
+        )
+    ).first()
+    
+    if existing_contract:
+        flash("This unit already has an active contract!", "error")
+        return redirect(url_for("add_contract"))
+
+    contract = Contract(
+            renter_name=renter_name,
+            renter_phone=renter_phone,
+            unit_id=unit.id,
+            start_date=start_date,
+            end_date=end_date,
+            monthly_rent=monthly_rent,
+            due_day=due_day
+        )
+    
+    db.session.add(contract)
+    db.session.commit()
+
+    flash("Contract created successfully!", "success")
+    return redirect(url_for("home"))
+
+
+@app.route('/edit-contract/<int:contract_id>',methods=["GET","POST"])
+@admin_or_owner_required()
+def edit_contract(contract_id):
+    floors = Floor.query.order_by(Floor.name.asc()).all()
+    units = RentalUnit.query.order_by(RentalUnit.unit_number.asc()).all()
+    contract = Contract.query.filter_by(id=contract_id).first_or_404()
+    if request.method == 'GET':
+        return render_template("edit_contract.html",contract=contract,floors=floors,units=units)
+
+    elif request.method == 'POST':
+        
+        contract.renter_name = request.form["renter_name"].strip()
+        contract.renter_phone = request.form["renter_phone"].strip()
+        
+        unit_id = int(request.form["unit_id"])
+
+        floor_id = int(request.form["floor_id"])
+        unit = db.session.get(RentalUnit, unit_id)
+        floor = db.session.get(Floor, floor_id)
+
+        if unit is None or floor is None or unit.floor_id != floor.id:
+            flash("The selected unit does not belong to that floor.", "error")
+            return redirect(url_for("edit_contract", contract_id=contract.id))
+
+        contract.unit_id = unit_id
+        contract.monthly_rent = float(request.form["monthly_rent"])
+        contract.due_day = int(request.form["due_day"])
+        start_date = datetime.strptime(request.form['start_date'],"%Y-%m-%d").date()
+        contract.start_date = start_date
+        end_date_text = request.form.get("end_date", "")
+        end_date = (datetime.strptime(end_date_text, "%Y-%m-%d").date() if end_date_text else None)
+        contract.end_date = end_date
+
+        if end_date and end_date < start_date:
+            flash("End date cannot be before start date.", "error")
+            return redirect(url_for("edit_contract", contract_id=contract.id))
+        
+        conflict = Contract.query.filter(Contract.unit_id == unit_id, Contract.id != contract.id,Contract.start_date <= (end_date or date.max),db.or_(Contract.end_date.is_(None),Contract.end_date >= start_date)).first()
+        if conflict:
+            flash("This unit already has a conflicting contract!", "error")
+            return redirect(url_for("edit_contract", contract_id=contract.id))
+        
+        db.session.commit()
+        flash("Contract has benn edited.","success")
+        return redirect(url_for('contracts'))
+
+@app.route('/delete-contract/<int:contract_id>',methods=['POST'])
+@admin_or_owner_required()
+def delete_contract(contract_id):
+    contract = Contract.query.filter_by(id=contract_id).first_or_404()
+    db.session.delete(contract)
+    db.session.commit()
+    flash("The contract has been deleted successfully!",'success')
+    return redirect(url_for('contracts'))
 
 @app.route('/login', methods=["GET","POST"])
 def login():
@@ -258,7 +391,8 @@ def login():
         flash('Login successful!',"success")
         return redirect(url_for("home"))
         # return redirect(url_for('floor'))
-        
+
+
 
 
 @app.route('/logout', methods=['POST'])
