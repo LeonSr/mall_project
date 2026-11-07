@@ -18,11 +18,12 @@ Mall
         <th>Renter phone</th>
         <th>Floor</th>
         <th>Unit</th>
+        <th>period of contract </th>
         <th>start date</th>
         <th>end date</th>
         <th>monthly pay</th>
-        <th>due day</th>
         <th>oprations</th>
+        <th>payment</th>
     </tr>
     {% for contract in contracts %}
     <tr>
@@ -39,6 +40,9 @@ Mall
             <h5>Unit {{ contract.unit.unit_number }}</h5>
         </td>
         <td>
+            <h5>{{ contract.months_to_rent }} month</h5>
+        </td>
+        <td>
             <h5>{{ contract.start_date }}</h5>
         </td>
         <td>
@@ -47,9 +51,7 @@ Mall
         <td>
             <h5>{{ contract.monthly_rent }}</h5>
         </td>
-        <td>
-            <h5>{{ contract.due_day }}</h5>
-        </td>
+      
         <td>
             <a href="{{ url_for('edit_contract',contract_id = contract.id) }}" class="btn btn-warning">
                 <i class="fa-solid fa-pen-to-square"></i> Edit contract
@@ -61,6 +63,11 @@ Mall
                 </button>
 
             </form>
+        </td>
+        <td>
+            <a href="#" class="btn btn-warning">
+               rents
+            </a>  
         </td>
         
     </tr>

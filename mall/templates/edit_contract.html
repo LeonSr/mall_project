@@ -41,19 +41,17 @@ Edit Contract
     <input type="date" id="start_date" name="start_date" value="{{ contract.start_date }}" required>
     <br><br>
 
-    <label for="end_date">End Date:</label>
-    <input type="date" id="end_date" name="end_date" value="{{ contract.end_date }}">
+    <label for="month_to_rent">how many month to rent: </label>
+    <input type="number" id="months_to_rent" name="months_to_rent"
+           min="1" value="{{ contract.months_to_rent }}" required>
     <br><br>
-
+    
     <label for="monthly_rent">Monthly Rent:</label>
     <input type="number" id="monthly_rent" name="monthly_rent"
            min="0.01" step="0.01" value="{{ contract.monthly_rent }}" required>
     <br><br>
 
-    <label for="due_day">Rent Due Day (1–31):</label>
-    <input type="number" id="due_day" name="due_day"
-           min="1" max="31" value="{{ contract.due_day }}" required>
-    <br><br>
+    
 
     <button class="btn" type="submit">Edit Contract</button>
     

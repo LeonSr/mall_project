@@ -46,4 +46,4 @@ def expired_token(jwt_header,jwt_payload):
     return {'error':'Token has expired.'},401
 
 
-from mall import routes
+from mall.routes import *
