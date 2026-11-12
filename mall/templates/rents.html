@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+rents
+{% endblock %}
+
+{% block content %}
+<br>
+    
+<h1>Rents</h1>
+
+
+<br>
+
+<table class="table_contract">
+    <tr>
+        <th>floor</th>
+        <th>unit</th>
+        <th>date of pay</th>
+        <th>amount</th>
+        <th>paid mount</th>
+        <th>status</th>
+        <th>operations</th>
+    </tr>
+    {% for rent in rents %}
+    <tr>
+        <td>
+            <h5>Floor {{ rent.contract.unit.floor.name }}</h5>
+        </td>
+        <td>
+            <h5>Unit {{ rent.contract.unit.unit_number }}</h5>
+        </td>
+        <td>
+            <h5> {{ rent.due_date }}</h5>
+        </td>
+        <td>
+            <h5>{{ rent.amount }}</h5>
+        </td>
+        <td>
+            <h5>{{ rent.paid_amount }}</h5>
+        </td>
+        <td>
+            <h5>{{ rent.status }}</h5>
+        </td> 
+        <td>
+            <a href="{{ url_for('payment',duerent_id = rent.id )}}" class="btn btn-warning">
+               payment
+            </a>
+        </td>      
+    </tr>
+    {% endfor %}
+</table>
+
+<br><br>
+
+
+
+
+{% endblock %}

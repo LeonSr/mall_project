@@ -17,9 +17,9 @@ from mall.models import User
 
 @app.cli.command()
 def create_owner():
-    username = "admin"
-    email = "admin@mall.com"
-    password = "admin"
+    username = "owner"
+    email = "owner@mall.com"
+    password = "owner"
     existing_user = User.query.filter_by(username=username).first()
 
     if existing_user:

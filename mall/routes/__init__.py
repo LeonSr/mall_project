@@ -1,7 +1,7 @@
 from mall import app,db,bcrypt
 from flask import render_template,request,redirect,url_for,flash,session,jsonify
 from mall.models import Floor,RentalUnit,User,Contract,DueRent,Contract
-
+from mall.decorators import get_current_user,inject_user
 
 
 
@@ -14,17 +14,8 @@ from . import payment
 
 
 
-def get_current_user():
-    user_id = session.get("user_id")
 
-    if user_id is None:
-        return None
 
-    return db.session.get(User, user_id)
-
-@app.context_processor
-def inject_user():
-    return dict(current_user = get_current_user())
 
 
 

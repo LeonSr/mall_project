@@ -1,67 +1,36 @@
 {% extends "base.html" %}
 
 {% block title %}
-Add paymnet
+add payments
 {% endblock %}
 
 {% block content %}
 <br><br>
-<h1>Add paymnet</h1>
-<p>Enter the inputs to add the paymnet</p>
+<h1>Add Payment</h1>
+<p>Enter the details to create payment.</p>
 <br><br>
-<form action="{{ url_for('add_payment') }}" method="post">
-    <div class="align-items-center" style="display: inline-block;">
-        <label for="contract_id">select contract: </label>
-        <select name="contract_id" id="contract_id" required>
-            {% for contract in contracts %}
-                <option value="{{ contract.id }}">
-                    {{ contract.renter_name }} - Floor {{ contract.unit.floor.name }} - Unit {{ contract.unit.unit_number }} - monthly rent: {{ contract.monthly_rent }}
-                </option>
-            {% endfor %}
-        </select>
-        <br><br>
 
-        <label for="amount">Amount paid: </label>
-        <input type="number" id="amount" name="amount" min="0.01" step="0.01" required>
-        <br><br>
+<form action="{{ url_for('payment',duerent_id = duerent.id) }}" method="post">
 
-        <label for="payment_date">Payment Date: </label>
-        <input type="date" id="payment_date" name="payment_date" required>
-        <br><br>
+    <label for="payment_date">payment date :</label>
+    <input type="date" id="payment_date" name="payment_date" required>
+    <br><br>
 
-        <label for="payment_month">select month: </label>
-        <select name="payment_month" id="payment_month" required>
-            {% for month in range(1,13) %}
-                <option value="{{ month }}">
-                    {{ month }}
-                </option>
-            {% endfor %}
-        </select>
-        <br><br>
+    <label for="amount">amount: </label>
+    <input type="number" id="amount" name="amount" placeholder="..." required>
+    <br><br>
 
-        <label for="payment_year" class="form-label">
-            Rent Year:
-        </label>
-        <input type="number" name="payment_year" id="payment_year" min="2000" max="2100" required>
-        <br><br>
-        <div class="mb-3 mb-3 d-flex align-items-center ">
-            <label for="notes" class="form-label me-2">
-                Notes (Optional):
-            </label>
-            <textarea name="notes" id="notes" class="form-control text_area" rows="3" placeholder="Additional payment information..."></textarea>
-        </div>
-        
-        <br><br>
 
-        
-        <button type="submit" class="btn btn-primary">
-                Record Payment
-        </button>
-        <a href="{{ url_for('contracts') }}"
-            class="btn btn-secondary">
-                Cancel
-        </a>
+    <div class="form-group">
+        <label for="discription">Description:</label>
+        <textarea id="discription" name="discription" rows="5" cols="40" required></textarea>
     </div>
+    <br><br>
+
+
+
+
+    <button class="btn" type="submit">Create Contract</button>
     
 </form>
 

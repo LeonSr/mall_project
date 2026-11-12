@@ -57,6 +57,7 @@ class Payment(db.Model):
     payment_date = db.Column(db.Date, nullable=False)
     amount = db.Column(db.Numeric(12, 2), nullable=False)
     due_rent = db.relationship("DueRent", back_populates="payments")
+    discription = db.Column(db.String(500),nullable=True)
 
 
 

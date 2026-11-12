@@ -64,3 +64,10 @@ tr:nth-child(even) {
   width: 450px !important;
   display: inline-block;
 }
+
+.form-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+}

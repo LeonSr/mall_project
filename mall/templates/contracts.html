@@ -1,14 +1,13 @@
 {% extends "base.html" %}
 
 {% block title %}
-Mall
+contracts
 {% endblock %}
 
 {% block content %}
 <br>
     
-<h1>Mall rental</h1>
-<p>Welcome to our mall</p>
+<h1>Contracts</h1>
 
 <br>
 
@@ -65,7 +64,7 @@ Mall
             </form>
         </td>
         <td>
-            <a href="#" class="btn btn-warning">
+            <a href="{{ url_for('rents',contract_id = contract.id) }}" class="btn btn-warning">
                rents
             </a>  
         </td>
