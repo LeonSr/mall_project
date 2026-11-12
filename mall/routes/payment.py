@@ -100,23 +100,19 @@ def edit_payment(payment_id):
             flash("Enter a valid positive amount.", "error")
             return redirect(url_for('edit_payment', payment_id=payment.id))
 
-        # Restore the old payment amount temporarily.
         available_amount = duerent.amount + payment.amount
 
         if amount > available_amount:
             flash("Payment exceeds the remaining rent balance!", "error")
             return redirect(url_for('edit_payment', payment_id=payment.id))
 
-        # Update DueRent balances.
         duerent.amount = available_amount - amount
         duerent.paid_amount = duerent.paid_amount - payment.amount + amount
 
-        # Update payment information.
         payment.payment_date = payment_date
         payment.amount = amount
         payment.discription = discription
 
-        # Update rent status.
         if duerent.amount == 0:
             duerent.status = "paid"
         elif duerent.paid_amount == 0:
